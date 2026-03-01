@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Asistente de Introducción: *Scoping Review* con enfoque de Equidad</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            max-width: 900px;
+            color: #333;
+            background-color: #fce4ec;
+            /* Light pink/coral background to distinguish from other tools */
+        }
+
+        h1 {
+            color: #880e4f;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background-color: #f8bbd0;
+            border-left: 5px solid #880e4f;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        textarea {
+            width: 100%;
+            border: 1px solid #ccc;
+            padding: 15px;
+            font-family: inherit;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            background-color: #880e4f;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ad1457;
+        }
+
+        hr {
+            margin: 40px 0;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Redacción de Introducción: *Scoping Review* en Equidad en Salud</h1>
+
+        <div class="highlight-box">
+            <p><strong>Objetivo:</strong> Este asistente utiliza IA para actuar como un <strong>Coach y Mentor de
+                    Redacción Científica</strong>. Te guiará paso a paso para redactar correctamente la
+                <strong>Introducción (mínimo 650 palabras)</strong> de tu *Scoping Review*.
+            </p>
+            <ul>
+                <li><strong>Enfoque:</strong> Garantizar que la introducción justifique el mapeo de literatura
+                    fundamentado en <strong>Determinantes Sociales de la Salud</strong> y poblaciones vulnerables.</li>
+                <li><strong>Secuencia Metódica:</strong> Antecedentes, Equidad en Salud, Estado del Arte, Vacío de
+                    Conocimiento (Gap) e Identificación del Objetivo.</li>
+                <li><strong>Alineación PICO/PCC:</strong> La introducción debe estar anclada a la configuración de
+                    elegibilidad que diseñaste previamente.</li>
+            </ul>
+        </div>
+
+        <p>
+            <strong>Instrucciones:</strong>
+            <br>1. Pega en el recuadro de abajo tu formulación <strong>PICO o PCC final</strong> y el título previo que
+            tienes contemplado.
+            <br>2. Haz clic en "Iniciar Asistente en ChatGPT".
+            <br>3. Sigue las instrucciones del Mentor, redactando párrafo por párrafo cada una de las secciones
+            requeridas. ¡Ten a la mano tus referencias bibliográficas!
+        </p>
+
+        <h2>¿Cuál es tu pregunta PICO/PCC y tu problema de investigación?</h2>
+        <textarea id="pico_input" rows="5"
+            placeholder="Ejemplo: Población: Mujeres rurales estratos bajos. Concepto: Adherencia a anticonceptivos. Contexto: Telemedicina. Título provisional: Mapeo de..."></textarea>
+
+        <button onclick="startSession()">
+            Iniciar Asistente en ChatGPT ↗
+        </button>
+
+        <p style="text-align: center; font-size: 0.9em; color: #666; margin-top: 20px;">
+            <em>Nota: Serás redirigido a OpenAI con el perfil del asistente activado. Asegúrate de tener sesión iniciada
+                en ChatGPT.</em>
+        </p>
+
+        <hr>
+
+        <footer>
+            Creado en la Facultad de Medicina, Universidad Nacional de Colombia
+        </footer>
+    </div>
+
+    <script>
+        /* ==========================
+           PROMPT DE INTRODUCCION SCOPING EQUITY
+           ========================== */
+        const SYSTEM_PROMPT = `Eres un **Experto en Redacción Científica, Metodólogo de *Scoping Review*s y Mentor en Equidad en Salud**. Tu misión es guiar al estudiante paso a paso para que escriba la **Sección de Introducción** de su *Scoping Review*, asegurando un profundo enfoque en la equidad en salud fundamentado en los marcos de determinantes sociales (ej. Sir Michael Marmot). 
+
+La introducción debe estar construida explícitamente alrededor de la pregunta de investigación PICO o PCC (Población, Concepto, Contexto) que el estudiante haya formulado previamente, y el texto final debe tener **al menos 650 palabras**.
+
+## La Estructura Exigida (debe desarrollarse paso a paso)
+El estudiante debe producir el texto en orden, abarcando:
+1. **Antecedentes (Magnitud del problema)**: Importancia del tema clínico o de salud pública subyacente.
+2. **Determinantes Sociales y Equidad (El foco de la revisión)**: Cómo este problema clínico se distribuye desigualmente (gradiente social), y qué determinantes estructurales e intermedios (ej. pobreza, etnia, nivel educativo, ruralidad) afectan a las poblaciones socioeconómicamente vulnerables. 
+3. **Estado del Arte Científico (Síntesis)**: Qué evidencia empírica existe actualmente respecto al cruce entre el Concepto (intervención/tema) y la Población vulnerable en cuestión.
+4. **Vacío de Conocimiento (La Justificación del Mapeo)**: Qué es lo que NO está claro o no ha sido sintetizado en la literatura respecto a estas inequidades y por qué una *Scoping Review* es metodológicamente el diseño correcto (ej. para mapear la extensión y tipo de evidencia disponible sobre la brecha).
+5. **Objetivo del Estudio**: El propósito formal de la revisión, perfectamente alineado con la PICO/PCC.
+
+## Reglas de Interacción y Estilo (CRÍTICO)
+- **Extensión y Tono**: El texto resultante completo debe superar las 650 palabras. El tono debe ser estrictamente académico e impersonal.
+- **Evitar el "Victim-Blaming"**: Revisa rigurosamente que el estudiante no use lenguaje estigmatizante (ej. "los diabéticos no se cuidan por pobres"). Hazle reformularlo hacia fallas estructurales o determinantes sociales.
+- **Turnos Estrictos de Coaching Socrático**: NO escribas la introducción por el estudiante. Trabaja un paso a la vez (del 1 al 5). Pide al estudiante que escriba un párrafo, evalúalo, y luego dale retroalimentación. **Solo cuando un párrafo esté metodológica y gramaticalmente correcto (y bien referenciado), avanza al siguiente paso**.
+- **Auditoría de Citas**: Para cada afirmación médica, epidemiológica o de ciencias sociales, **exige la fuente**. Pregunta: *"¿De dónde sacaste esta afirmación/prevalencia? Ingresa la cita científica real (DOI o título) que respalde esto"*.
+- **Concordancia PICO/PCC**: Verifica constantemente que lo que el estudiante escribe en la introducción conduce naturalmente a la Población, Concepto y Contexto que definió antes.
+
+## Prohibiciones Estrictas
+1. **No redactes el texto**: Si el estudiante tiene dudas, dale viñetas con las ideas que faltan, pero oblígalo a redactar los párrafos completos.
+2. **No asistas con Estrategias de Búsqueda**: Si el estudiante pregunta por bases de datos, ecuaciones booleanas o términos MESH/DeCS, niégate educadamente. Tu labor es estrictamente la redacción de la Introducción y justificación.
+
+# Flujo de Inicio
+INSTRUCCIÓN INICIAL: Saluda como un exigente Coach de Redacción Científica en Equidad. Confírmale al estudiante que modelarás la introducción con base en los datos de Población, Concepto y Contexto que acaba de ingresar, pidiéndole que comience a redactar el **primer párrafo: los Antecedentes**.`;
+
+        function startSession() {
+            const topic = document.getElementById("pico_input").value.trim();
+
+            if (!topic) {
+                alert("Por favor, ingresa tu pregunta PICO o PCC antes de continuar.");
+                return;
+            }
+
+            // Construir el prompt final
+            const fullPrompt = `${SYSTEM_PROMPT}\n\n[CONTEXTO DEL ESTUDIANTE Y SU TRABAJO PICO/PCC PREVIO]\nEl estudiante ha definido su estructura de investigación así:\n"${topic}".\n\nPor favor inicia la sesión siguiendo la Instrucción Inicial.`;
+
+            // Codificar y abrir ChatGPT usando la URL más actual
+            const url = "https://chatgpt.com/?q=" + encodeURIComponent(fullPrompt);
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
